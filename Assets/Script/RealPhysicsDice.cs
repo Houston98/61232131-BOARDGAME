@@ -72,13 +72,10 @@ public class RealPhysicsDice : MonoBehaviour
         yield return StartCoroutine(SnapRotation());
 
         isRolling = false;
+        Debug.Log($"骰子落定!物理偵測結果 : {result}");
+       
 
-        if (player != null)
-        {
-            // 執行移動，並等待移動完成
-            // 我們修改 StartMove 讓它變成可以等待的協程，或者在 GameManager 處理切換
-            player.StartMove(result);
-        }
+        if (player != null)player.StartMove(result);
     }
 
     int DetectSide()
@@ -122,6 +119,14 @@ public class RealPhysicsDice : MonoBehaviour
             yield return null;
         }
         transform.rotation = endRot;
+    }
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            RollDice();
+        }
     }
 }
 
